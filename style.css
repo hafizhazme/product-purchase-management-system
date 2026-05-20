@@ -1,0 +1,826 @@
+/* General reset and full-height setup */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: "Lato", sans-serif;
+    background-color: #FAFAF5; /* Soft white for main content */
+    color: #333;
+}
+
+/* Target only login and register pages */
+body.login-page, body.register-page {
+    display: flex; /* Flexbox for centering */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    flex-direction: column; /* Stack content vertically */
+    height: 100vh; /* Full height of the viewport */
+    margin: 0; /* Remove default margin */
+}
+
+body.login-page .form-container,
+body.register-page .form-container {
+    position: relative; /* Ensure proper positioning */
+    top: 0; /* Reset top offset */
+    transform: none; /* Remove transform */
+    margin-top: 0; /* Remove default margin */
+}
+
+
+/* Page Header */
+.page-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #F7EFD2; /* Light beige for header */
+    color: #333;
+    text-align: center;
+    line-height: 60px;
+    z-index: 1001;
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-header img {
+    position: absolute;
+    left: 20px;
+    top: 10px;
+    height: 40px;
+}
+
+/* Sidebar */
+.sidebar {
+    height: calc(100% - 60px); /* Adjust height to avoid overlapping the header */
+    width: 250px;
+    position: fixed;
+    top: 60px; /* Starts just below the header */
+    left: 0;
+    background-color: #F7EFD2; /* Light beige for sidebar (matches header) */
+    color: #333;
+    padding: 20px 10px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures footer stays at bottom */
+}
+
+.sidebar h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.sidebar-logo {
+    display: block;
+    margin: 0 auto 20px;
+    max-width: 100px;
+    border-radius: 50%; /* Optional: Makes the logo circular */
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    font-family: "Lato", sans-serif;
+    font-size: 16px;
+    text-decoration: none;
+    color: #333;
+    padding: 10px;
+    display: block;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar ul li a.active,
+.sidebar ul li a:hover {
+    background-color: #E8D9B7; /* Slightly darker beige for hover effect */
+}
+
+/* Footer inside Sidebar */
+.sidebar footer {
+    text-align: center;
+    color: #333;
+    font-size: 14px;
+    padding-top: 20px;
+}
+
+/* Main Content */
+.content {
+    margin-top: 60px; /* Matches header height */
+    margin-left: 250px; /* Matches sidebar width */
+    padding: 40px; /* Increased padding for better spacing */
+    background-color: #FAFAF5; /* Soft white for main content */
+    min-height: calc(100vh - 60px); /* Ensure content fits within view */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Subtle shadow for content container */
+    border-radius: 8px; /* Smooth edges */
+}
+
+/* Dashboard Widgets */
+.stats-widgets {
+    margin-top: 30px; /* Add spacing between badge and widgets */
+    display: flex;
+    gap: 20px; /* Ensure good spacing between widgets */
+    flex-wrap: wrap; /* Widgets wrap on smaller screens */
+}
+
+.widget {
+    background-color: #F7EFD2; /* Match header and sidebar */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    text-align: center;
+    flex: 1 1 200px; /* Responsive widget size */
+    max-width: 300px; /* Optional: limit width for larger screens */
+    transition: transform 0.2s ease; /* Hover effect */
+}
+
+.widget:hover {
+    transform: translateY(-5px); /* Slight hover lift */
+}
+
+.widget h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-family: "Playfair Display", serif;
+}
+
+.widget p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* General Typography */
+h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-family: "Lato", sans-serif;
+    line-height: 1.6;
+}
+
+.role-badge {
+    display: inline-block;
+    background-color: #F7EFD2; /* Matches the header/sidebar */
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 20px; /* Rounded edges */
+    border: 1px solid #E0D4B0; /* Subtle border for definition */
+    margin-top: 10px;
+    margin-bottom: 20px; /* Add margin below the badge */
+}
+
+/* Form container */
+.form-container {
+    max-width: 400px;
+    margin: 40px auto; /* Adjust margin for spacing */
+    padding: 20px;
+    background-color: #F7EFD2; /* Matches sidebar and header */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    border: 1px solid #E0D4B0; /* Matches theme border color */
+}
+
+/* Form headings */
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: "Playfair Display", serif;
+    color: #333; /* Darker text for contrast */
+}
+
+.form-container h3 {
+    margin-bottom: 15px;
+    font-family: "Playfair Display", serif;
+    color: #333; /* Consistent contrast with other headings */
+}
+
+/* Form styling */
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-container label {
+    font-weight: bold;
+    color: #555; /* Slightly lighter than text for differentiation */
+}
+
+.form-container input[type="text"],
+.form-container input[type="password"],
+.form-container input[type="email"],
+.form-container select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #E0D4B0; /* Matches theme */
+    border-radius: 5px;
+    background-color: #FAFAF5; /* Matches main content background */
+}
+
+/* Submit buttons */
+.form-container input[type="submit"] {
+    background-color: #333; /* Darker button for contrast */
+    color: #FFF; /* White text for readability */
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease; /* Hover effect */
+}
+
+.form-container input[type="submit"]:hover {
+    background-color: #555; /* Slightly lighter on hover */
+    transform: translateY(-2px); /* Adds hover lift */
+}
+
+.delete-btn {
+    display: inline-block;
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #dc3545; /* Red for delete */
+    border: 1px solid #dc3545;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #c82333; /* Darker red on hover */
+    transform: translateY(-2px); /* Adds a subtle lift effect */
+}
+
+.delete-btn i {
+    margin-right: 8px; /* Adds spacing between icon and text */
+}
+
+
+/* Link styling */
+.form-container a {
+    text-align: center;
+    color: #333; /* Consistent text color */
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.form-container a:hover {
+    text-decoration: underline; /* Subtle hover effect */
+}
+
+/* Logout button styling */
+.logout-btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    background-color: #dc3545; /* Red for logout */
+    color: #fff;
+    padding: 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #c82333; /* Darker red on hover */
+}
+
+/* Adjust for responsive screens */
+@media (max-width: 768px) {
+    .form-container {
+        margin: 20px;
+        max-width: 100%;
+    }
+}
+
+/* User Table */
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.user-table th, .user-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.user-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.user-table th {
+    background-color: #F7EFD2;
+    color: #333;
+}
+
+.card {
+    background-color: #FAFAF5;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow-x: auto; /* Enables horizontal scrolling */
+}
+
+/* Table Styling */
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.review-table th, .review-table td {
+    padding: 12px 15px; /* Increase padding for more space */
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.review-table th {
+    background-color: #F7EFD2;
+    color: #333;
+    font-weight: bold;
+}
+
+.review-table td {
+    font-family: "Lato", sans-serif;
+}
+
+.review-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Set minimum width for each column to avoid text getting squished */
+.review-table th:nth-child(1),
+.review-table td:nth-child(1) {
+    min-width: 60px; /* ID */
+}
+
+.review-table th:nth-child(2),
+.review-table td:nth-child(2) {
+    min-width: 150px; /* User */
+}
+
+.review-table th:nth-child(3),
+.review-table td:nth-child(3) {
+    min-width: 150px; /* Product */
+}
+
+.review-table th:nth-child(4),
+.review-table td:nth-child(4) {
+    min-width: 100px; /* Rating */
+}
+
+.review-table th:nth-child(5),
+.review-table td:nth-child(5) {
+    min-width: 250px; /* Review */
+}
+
+.review-table th:nth-child(6),
+.review-table td:nth-child(6) {
+    min-width: 150px; /* Actions */
+}
+
+/* Add hover effect for table rows */
+.review-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.table-container {
+    max-height: 400px; /* Scrollable table with height limit */
+    overflow-y: auto;
+    border: 1px solid #E0D4B0;
+    border-radius: 8px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    color: #333;
+    background-color: #F7EFD2;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 1px solid #E0D4B0;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #E8D9B7;
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+}
+
+.delete-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+.back-icon {
+    margin-right: 10px;
+    text-decoration: none;
+}
+
+.back-icon i {
+    font-size: 1em;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.back-icon:hover i {
+    color: #E8D9B7; /* Lighter color for hover effect */
+}
+
+/* Hover effect: Buy button */
+.grid .item .buy-button {
+    display: none; /* Hidden by default */
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #F7EFD2; /* Matches sidebar and layout */
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #E0D4B0; /* Subtle border for consistency */
+    border-radius: 8px;
+    padding: 8px 16px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Button hover effect */
+.grid .item .buy-button:hover {
+    background-color: #E8D9B7; /* Slightly darker shade on hover */
+    color: #000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    transform: translateX(-50%) translateY(-2px); /* Slight "lift" effect */
+}
+
+/* Show Buy button on hover */
+.grid .item:hover .buy-button {
+    display: block; /* Show button when hovering over the product */
+}
+
+.finalize-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #28a745; /* Green for success */
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.finalize-btn:hover {
+    background-color: #218838; /* Darker green on hover */
+    transform: translateY(-2px); /* Adds a subtle lift effect */
+}
+
+
+/* Grid layout for recommendations */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 items per row */
+    gap: 20px; /* Space between items */
+    justify-content: center;
+}
+
+/* Styling for individual product items */
+.grid .item {
+    background-color: #FFF; /* White background */
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grid .item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Resize product images */
+.grid .item img {
+    width: 100%; /* Full width */
+    height: 150px; /* Fixed height for uniformity */
+    object-fit: cover; /* Crop image neatly if necessary */
+    border-radius: 8px;
+}
+
+/* Centered item text */
+.grid .item h4 {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.grid .item p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Scrollable container for orders */
+.orders-container {
+    max-height: 300px; /* Set a fixed height for the scrollable area */
+    overflow-y: auto; /* Enable vertical scrolling */
+    border: 1px solid #E0D4B0; /* Optional: border for definition */
+    border-radius: 8px; /* Smooth edges */
+    padding: 10px;
+    background-color: #FFF; /* White background */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* Order row */
+.order-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.order-row:last-child {
+    border-bottom: none; /* Remove border from the last row */
+}
+
+.order-row p {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Order status styling */
+.order-status.completed {
+    color: #155724;
+    background-color: #D4EDDA;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.order-status.pending {
+    color: #856404;
+    background-color: #FFF3CD;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.order-status.cancelled {
+    color: #721C24;
+    background-color: #F8D7DA;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Button styling for View All Orders */
+.view-all-orders {
+    display: inline-block;
+    background-color: #F7EFD2; /* Matches sidebar and header */
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #E0D4B0; /* Subtle border */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin: 20px 0 40px; /* Top, left-right, and bottom margin spacing */
+}
+
+.view-all-orders:hover {
+    background-color: #E8D9B7;
+    transform: translateY(-2px);
+}
+
+/* Style for the Add to Cart Form */
+.cart-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.cart-form input[type="number"] {
+    width: 50px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.add-to-cart-button {
+    padding: 5px 10px;
+    background-color: #f4a261;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-to-cart-button:hover {
+    background-color: #e76f51;
+}
+
+/* Success Message */
+.success-message {
+    color: green;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* Scrollable Reviews Container */
+.reviews-container {
+    max-height: 400px; /* Set a max height */
+    overflow-y: auto;  /* Enable vertical scrolling */
+    border: 1px solid #E0D4B0; /* Light border for definition */
+    border-radius: 8px; /* Rounded corners */
+    padding: 10px; /* Padding for spacing */
+    background-color: #FFF; /* White background */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+/* Heading for the review form */
+.form-heading {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 40px; /* Add extra space above the form heading */
+}
+
+/* General form styles */
+.review-form {
+    background-color: #fff; /* Set background color to white for better contrast */
+    padding: 30px;
+    margin-top: 30px; /* Add more space from existing reviews */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 600px; /* Increase form width */
+    margin-left: auto;
+    margin-right: auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Form group layout */
+.form-group {
+    margin-bottom: 20px; /* Add more space between form elements */
+}
+
+/* Label styling */
+.form-label {
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Input field styling */
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+/* Textarea specific styling */
+.form-textarea {
+    resize: vertical;
+    min-height: 140px; /* Increase textarea height */
+}
+
+/* Button styling */
+.form-submit {
+    background-color: #007BFF; /* Replace with the same color used for other buttons in your project */
+    color: white;
+    padding: 14px 22px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    margin-top: 10px; /* Add some margin at the top of the button */
+}
+
+.form-submit:hover {
+    background-color: #0056b3; /* Darker shade on hover */
+}
+
+/* Input focus effect */
+.form-input:focus, .form-textarea:focus {
+    border-color: #4CAF50; /* Make border color match the button on focus */
+    outline: none;
+}
+
+/* Optional: Adding some responsive design for smaller screens */
+@media (max-width: 768px) {
+    .review-form {
+        padding: 20px;
+    }
+
+    .form-submit {
+        font-size: 1em;
+    }
+}
+
+/* Center-align the submit review button within its container */
+.submit-review-btn {
+    display: inline-block;
+    background-color: #333; /* Darker background for contrast */
+    color: white; /* White text */
+    padding: 12px 20px; /* Adjust padding */
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    margin: 20px auto; /* Center the button horizontally */
+    display: block; /* Ensures the button takes up block-level space */
+}
+
+/* Hover effect for the submit button */
+.submit-review-btn:hover {
+    background-color: #555; /* Slightly lighter background on hover */
+    transform: translateY(-2px); /* Adds a lift effect */
+}
+
+/* Ensures the review form is properly spaced */
+.product-review-form {
+    max-width: 600px;
+    margin: 20px auto; /* Center the form */
+    padding: 20px;
+    background-color: #F7EFD2; /* Matches the theme */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for the Submit Review button */
+.form-submit {
+    background-color: #4CAF50;  /* Green */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.form-submit:hover {
+    background-color: #45a049;  /* Darker green on hover */
+}
+
+.form-submit:focus {
+    outline: none;
+    box-shadow: 0 0 5px 2px rgba(0, 128, 0, 0.7); /* Focus effect */
+}
