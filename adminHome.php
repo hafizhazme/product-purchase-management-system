@@ -1,21 +1,18 @@
 <?php
-// Include the database connection
 include('config.php');
 include('productFunction.php');
 
-// Start the session
 session_start();
 
-// Check if the user is logged in and is an admin
+// Check if admin is logged in
 if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     header("Location: login.php");
     exit;
 }
 
-// Get admin details from session
 $username = $_SESSION['username'];
 
-// Fetch admin data from the database
+// Fetch admin data
 $sql = "SELECT * FROM users WHERE username = ? LIMIT 1";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $username);
@@ -23,7 +20,7 @@ $stmt->execute();
 $result = $stmt->get_result();
 $admin = $result->fetch_assoc();
 
-// Fetch counts from the database
+// Fetch total
 $sql_users = "SELECT COUNT(*) AS total_users FROM users";
 $result_users = $conn->query($sql_users);
 $total_users = $result_users->fetch_assoc()['total_users'];

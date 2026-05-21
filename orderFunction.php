@@ -1,12 +1,10 @@
 <?php
-// Include the database connection
 include('config.php');
 
-// Function to create an order
+// Create order
 function createOrder($user_id, $order_items) {
-    global $conn; // Use the global $conn for the database connection
+    global $conn;
 
-    // Validate that user ID exists in the database
     $sql = "SELECT * FROM users WHERE user_id = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $user_id);
@@ -17,13 +15,12 @@ function createOrder($user_id, $order_items) {
         return false;
     }
 
-    // Calculate the total price of the order
+    // Calculate total price
     $total_price = 0;
     foreach ($order_items as $item) {
         $product_id = $item['product_id'];
         $quantity = $item['quantity'];
 
-        // Validate that product ID exists and fetch the product price
         $sql = "SELECT price FROM products WHERE product_id = ?";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("i", $product_id);
@@ -39,7 +36,7 @@ function createOrder($user_id, $order_items) {
         $total_price += $product['price'] * $quantity;
     }
 
-    // Insert order data into the orders table
+    // Insert order into orders table
     $sql = "INSERT INTO orders (user_id, total_price, order_date, status) VALUES (?, ?, NOW(), 'pending')";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("id", $user_id, $total_price);
@@ -47,12 +44,10 @@ function createOrder($user_id, $order_items) {
     if ($stmt->execute()) {
         $order_id = $stmt->insert_id;
 
-        // Insert each item into the order_items table
         foreach ($order_items as $item) {
             $product_id = $item['product_id'];
             $quantity = $item['quantity'];
 
-            // Get product price again for accurate entry
             $sql = "SELECT price FROM products WHERE product_id = ?";
             $stmt = $conn->prepare($sql);
             $stmt->bind_param("i", $product_id);
@@ -67,14 +62,14 @@ function createOrder($user_id, $order_items) {
             $stmt->execute();
         }
 
-        return true; // Order created successfully
+        return true;
     } else {
         echo "Error: " . $stmt->error;
         return false;
     }
 }
 
-// Function to fetch all orders
+// Fetch orders
 function fetchOrders() {
     global $conn;
     $sql = "SELECT * FROM orders";
@@ -82,7 +77,6 @@ function fetchOrders() {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
-// Function to fetch orders for a specific user
 function fetchUserOrders($user_id) {
     global $conn;
     $sql = "SELECT * FROM orders WHERE user_id = ?";
@@ -93,7 +87,6 @@ function fetchUserOrders($user_id) {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
-// Function to fetch order details (including items) by order ID
 function fetchOrderDetails($order_id) {
     global $conn;
     $sql = "SELECT oi.order_item_id, oi.order_id, oi.product_id, oi.quantity, oi.price, p.product_name
@@ -107,17 +100,15 @@ function fetchOrderDetails($order_id) {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
-// Function to delete an order and its items
+// Delete orders
 function deleteOrder($order_id) {
     global $conn;
 
-    // Delete from order_items table first to maintain database integrity
     $sql = "DELETE FROM order_items WHERE order_id = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $order_id);
     $stmt->execute();
 
-    // Delete from orders table
     $sql = "DELETE FROM orders WHERE order_id = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $order_id);

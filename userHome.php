@@ -1,20 +1,16 @@
 <?php
-// Include the database connection
 include('config.php');
 
-// Start the session
 session_start();
 
-// Check if the user is logged in
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit;
 }
 
-// Get user details from session
 $username = $_SESSION['username'];
 
-// Fetch three random products for recommendations
+// Recommend three random product
 $recommendations = [];
 $sql_recommendations = "SELECT * FROM products ORDER BY RAND() LIMIT 3";
 $result_recommendations = $conn->query($sql_recommendations);
@@ -24,7 +20,7 @@ if ($result_recommendations->num_rows > 0) {
     }
 }
 
-// Fetch recent orders with product details
+// Fetch recent order
 $recent_orders = [];
 $sql_orders = "
     SELECT 

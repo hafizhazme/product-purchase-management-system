@@ -1,21 +1,18 @@
 <?php
-// Include the database connection
 include('config.php');
 
-// Start the session
 session_start();
 
-// Check if the user is logged in and is an admin
+// Check if admin is logged in
 if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     header("Location: login.php");
     exit;
 }
 
-// Delete review logic
+// Delete Review
 if (isset($_GET['delete_review_id'])) {
     $review_id = $_GET['delete_review_id'];
     
-    // Delete the review from the database
     $sql_delete = "DELETE FROM reviews WHERE review_id = ?";
     $stmt = $conn->prepare($sql_delete);
     $stmt->bind_param("i", $review_id);
@@ -29,7 +26,7 @@ if (isset($_GET['delete_review_id'])) {
     }
 }
 
-// Fetch reviews with associated user and product information
+// Fetch review
 $sql = "
     SELECT r.review_id, u.username AS user_name, p.name AS product_name, r.rating, r.comments AS review
     FROM reviews r

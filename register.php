@@ -1,15 +1,13 @@
 <?php
-// Include the database connection
 include('config.php');
 
-// Handle form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $password = $_POST['password'];
     $role = $_POST['role'];
     $email = $_POST['email'];
 
-    // Check if the username already exists
+    // Check if username already exists
     $sql = "SELECT * FROM users WHERE username = ? LIMIT 1";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("s", $username);
@@ -18,7 +16,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($result->num_rows > 0) {
         $error_message = "Username already exists. Please choose another.";
     } else {
-        // Check if the email already exists
+
+        // Check if email already exists
         $sql = "SELECT * FROM users WHERE email = ? LIMIT 1";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("s", $email);
@@ -27,10 +26,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($result->num_rows > 0) {
             $error_message = "Email already exists. Please use a different email.";
         } else {
-            // Hash the password
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-            // Insert the new user into the database
             $sql = "INSERT INTO users (username, password, role, email) VALUES (?, ?, ?, ?)";
             $stmt = $conn->prepare($sql);
             $stmt->bind_param("ssss", $username, $hashed_password, $role, $email);
@@ -60,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <span>"ayam goreng"</span>
     </header>
 
-    <!-- Registration Form Section -->
+    <!-- Registration Form -->
     <div class="form-container">
     <h2>Register</h2>
     <?php if (isset($error_message)) { ?>

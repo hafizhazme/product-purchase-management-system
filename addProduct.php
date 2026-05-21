@@ -1,11 +1,9 @@
 <?php
-// Include the database connection
 include('config.php');
 
-// Start the session
 session_start();
 
-// Check if the user is logged in and is an admin
+// Check if user is logged in
 if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     header("Location: login.php");
     exit;
@@ -22,6 +20,7 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    
     <!-- Header -->
     <header class="page-header">
         <img src="logo.png" alt="Ayam Goreng Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">

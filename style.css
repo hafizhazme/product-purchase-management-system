@@ -1,4 +1,3 @@
-/* General reset and full-height setup */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,41 +6,40 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
 
-html, body {
+html,
+body {
     height: 100%;
     margin: 0;
     font-family: "Lato", sans-serif;
-    background-color: #FAFAF5; /* Soft white for main content */
+    background-color: #FAFAF5;
     color: #333;
 }
 
-/* Target only login and register pages */
-body.login-page, body.register-page {
-    display: flex; /* Flexbox for centering */
-    justify-content: center; /* Center horizontally */
-    align-items: center; /* Center vertically */
-    flex-direction: column; /* Stack content vertically */
-    height: 100vh; /* Full height of the viewport */
-    margin: 0; /* Remove default margin */
+body.login-page,
+body.register-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
 }
 
 body.login-page .form-container,
 body.register-page .form-container {
-    position: relative; /* Ensure proper positioning */
-    top: 0; /* Reset top offset */
-    transform: none; /* Remove transform */
-    margin-top: 0; /* Remove default margin */
+    position: relative;
+    top: 0;
+    transform: none;
+    margin-top: 0;
 }
 
-
-/* Page Header */
 .page-header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 60px;
-    background-color: #F7EFD2; /* Light beige for header */
+    background-color: #F7EFD2;
     color: #333;
     text-align: center;
     line-height: 60px;
@@ -61,21 +59,20 @@ body.register-page .form-container {
     height: 40px;
 }
 
-/* Sidebar */
 .sidebar {
-    height: calc(100% - 60px); /* Adjust height to avoid overlapping the header */
+    height: calc(100% - 60px);
     width: 250px;
     position: fixed;
-    top: 60px; /* Starts just below the header */
+    top: 60px;
     left: 0;
-    background-color: #F7EFD2; /* Light beige for sidebar (matches header) */
+    background-color: #F7EFD2;
     color: #333;
     padding: 20px 10px;
     overflow-y: auto;
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* Ensures footer stays at bottom */
+    justify-content: space-between;
 }
 
 .sidebar h3 {
@@ -89,7 +86,7 @@ body.register-page .form-container {
     display: block;
     margin: 0 auto 20px;
     max-width: 100px;
-    border-radius: 50%; /* Optional: Makes the logo circular */
+    border-radius: 50%;
 }
 
 .sidebar ul {
@@ -115,10 +112,9 @@ body.register-page .form-container {
 
 .sidebar ul li a.active,
 .sidebar ul li a:hover {
-    background-color: #E8D9B7; /* Slightly darker beige for hover effect */
+    background-color: #E8D9B7;
 }
 
-/* Footer inside Sidebar */
 .sidebar footer {
     text-align: center;
     color: #333;
@@ -126,38 +122,36 @@ body.register-page .form-container {
     padding-top: 20px;
 }
 
-/* Main Content */
 .content {
-    margin-top: 60px; /* Matches header height */
-    margin-left: 250px; /* Matches sidebar width */
-    padding: 40px; /* Increased padding for better spacing */
-    background-color: #FAFAF5; /* Soft white for main content */
-    min-height: calc(100vh - 60px); /* Ensure content fits within view */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Subtle shadow for content container */
-    border-radius: 8px; /* Smooth edges */
+    margin-top: 60px;
+    margin-left: 250px;
+    padding: 40px;
+    background-color: #FAFAF5;
+    min-height: calc(100vh - 60px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
 }
 
-/* Dashboard Widgets */
 .stats-widgets {
-    margin-top: 30px; /* Add spacing between badge and widgets */
+    margin-top: 30px;
     display: flex;
-    gap: 20px; /* Ensure good spacing between widgets */
-    flex-wrap: wrap; /* Widgets wrap on smaller screens */
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .widget {
-    background-color: #F7EFD2; /* Match header and sidebar */
+    background-color: #F7EFD2;
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     text-align: center;
-    flex: 1 1 200px; /* Responsive widget size */
-    max-width: 300px; /* Optional: limit width for larger screens */
-    transition: transform 0.2s ease; /* Hover effect */
+    flex: 1 1 200px;
+    max-width: 300px;
+    transition: transform 0.2s ease;
 }
 
 .widget:hover {
-    transform: translateY(-5px); /* Slight hover lift */
+    transform: translateY(-5px);
 }
 
 .widget h3 {
@@ -171,7 +165,6 @@ body.register-page .form-container {
     font-weight: bold;
 }
 
-/* General Typography */
 h2 {
     font-family: "Playfair Display", serif;
     font-size: 28px;
@@ -185,43 +178,40 @@ p {
 
 .role-badge {
     display: inline-block;
-    background-color: #F7EFD2; /* Matches the header/sidebar */
+    background-color: #F7EFD2;
     color: #333;
     font-size: 14px;
     font-weight: bold;
     padding: 5px 10px;
-    border-radius: 20px; /* Rounded edges */
-    border: 1px solid #E0D4B0; /* Subtle border for definition */
+    border-radius: 20px;
+    border: 1px solid #E0D4B0;
     margin-top: 10px;
-    margin-bottom: 20px; /* Add margin below the badge */
+    margin-bottom: 20px;
 }
 
-/* Form container */
 .form-container {
     max-width: 400px;
-    margin: 40px auto; /* Adjust margin for spacing */
+    margin: 40px auto;
     padding: 20px;
-    background-color: #F7EFD2; /* Matches sidebar and header */
+    background-color: #F7EFD2;
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
-    border: 1px solid #E0D4B0; /* Matches theme border color */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #E0D4B0;
 }
 
-/* Form headings */
 .form-container h2 {
     text-align: center;
     margin-bottom: 20px;
     font-family: "Playfair Display", serif;
-    color: #333; /* Darker text for contrast */
+    color: #333;
 }
 
 .form-container h3 {
     margin-bottom: 15px;
     font-family: "Playfair Display", serif;
-    color: #333; /* Consistent contrast with other headings */
+    color: #333;
 }
 
-/* Form styling */
 .form-container form {
     display: flex;
     flex-direction: column;
@@ -230,7 +220,7 @@ p {
 
 .form-container label {
     font-weight: bold;
-    color: #555; /* Slightly lighter than text for differentiation */
+    color: #555;
 }
 
 .form-container input[type="text"],
@@ -240,26 +230,25 @@ p {
     width: 100%;
     padding: 10px;
     font-size: 16px;
-    border: 1px solid #E0D4B0; /* Matches theme */
+    border: 1px solid #E0D4B0;
     border-radius: 5px;
-    background-color: #FAFAF5; /* Matches main content background */
+    background-color: #FAFAF5;
 }
 
-/* Submit buttons */
 .form-container input[type="submit"] {
-    background-color: #333; /* Darker button for contrast */
-    color: #FFF; /* White text for readability */
+    background-color: #333;
+    color: #FFF;
     border: none;
     padding: 10px;
     font-size: 16px;
     border-radius: 5px;
     cursor: pointer;
-    transition: transform 0.3s ease, background-color 0.3s ease; /* Hover effect */
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
 .form-container input[type="submit"]:hover {
-    background-color: #555; /* Slightly lighter on hover */
-    transform: translateY(-2px); /* Adds hover lift */
+    background-color: #555;
+    transform: translateY(-2px);
 }
 
 .delete-btn {
@@ -268,7 +257,7 @@ p {
     font-size: 16px;
     font-weight: bold;
     color: #fff;
-    background-color: #dc3545; /* Red for delete */
+    background-color: #dc3545;
     border: 1px solid #dc3545;
     border-radius: 5px;
     text-align: center;
@@ -278,33 +267,30 @@ p {
 }
 
 .delete-btn:hover {
-    background-color: #c82333; /* Darker red on hover */
-    transform: translateY(-2px); /* Adds a subtle lift effect */
+    background-color: #c82333;
+    transform: translateY(-2px);
 }
 
 .delete-btn i {
-    margin-right: 8px; /* Adds spacing between icon and text */
+    margin-right: 8px;
 }
 
-
-/* Link styling */
 .form-container a {
     text-align: center;
-    color: #333; /* Consistent text color */
+    color: #333;
     text-decoration: none;
     font-size: 14px;
 }
 
 .form-container a:hover {
-    text-decoration: underline; /* Subtle hover effect */
+    text-decoration: underline;
 }
 
-/* Logout button styling */
 .logout-btn {
     display: inline-block;
     width: 100%;
     text-align: center;
-    background-color: #dc3545; /* Red for logout */
+    background-color: #dc3545;
     color: #fff;
     padding: 10px;
     border-radius: 4px;
@@ -314,10 +300,9 @@ p {
 }
 
 .logout-btn:hover {
-    background-color: #c82333; /* Darker red on hover */
+    background-color: #c82333;
 }
 
-/* Adjust for responsive screens */
 @media (max-width: 768px) {
     .form-container {
         margin: 20px;
@@ -325,14 +310,14 @@ p {
     }
 }
 
-/* User Table */
 .user-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
 }
 
-.user-table th, .user-table td {
+.user-table th,
+.user-table td {
     padding: 10px;
     text-align: left;
     border-bottom: 1px solid #e0e0e0;
@@ -352,18 +337,18 @@ p {
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    overflow-x: auto; /* Enables horizontal scrolling */
+    overflow-x: auto;
 }
 
-/* Table Styling */
 .review-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
 }
 
-.review-table th, .review-table td {
-    padding: 12px 15px; /* Increase padding for more space */
+.review-table th,
+.review-table td {
+    padding: 12px 15px;
     text-align: left;
     border-bottom: 1px solid #e0e0e0;
 }
@@ -382,50 +367,47 @@ p {
     background-color: #f9f9f9;
 }
 
-/* Set minimum width for each column to avoid text getting squished */
 .review-table th:nth-child(1),
 .review-table td:nth-child(1) {
-    min-width: 60px; /* ID */
+    min-width: 60px;
 }
 
 .review-table th:nth-child(2),
 .review-table td:nth-child(2) {
-    min-width: 150px; /* User */
+    min-width: 150px;
 }
 
 .review-table th:nth-child(3),
 .review-table td:nth-child(3) {
-    min-width: 150px; /* Product */
+    min-width: 150px;
 }
 
 .review-table th:nth-child(4),
 .review-table td:nth-child(4) {
-    min-width: 100px; /* Rating */
+    min-width: 100px;
 }
 
 .review-table th:nth-child(5),
 .review-table td:nth-child(5) {
-    min-width: 250px; /* Review */
+    min-width: 250px;
 }
 
 .review-table th:nth-child(6),
 .review-table td:nth-child(6) {
-    min-width: 150px; /* Actions */
+    min-width: 150px;
 }
 
-/* Add hover effect for table rows */
 .review-table tr:hover {
     background-color: #f1f1f1;
 }
 
 .table-container {
-    max-height: 400px; /* Scrollable table with height limit */
+    max-height: 400px;
     overflow-y: auto;
     border: 1px solid #E0D4B0;
     border-radius: 8px;
 }
 
-/* Buttons */
 .btn {
     display: inline-block;
     padding: 10px 15px;
@@ -464,21 +446,20 @@ p {
 }
 
 .back-icon:hover i {
-    color: #E8D9B7; /* Lighter color for hover effect */
+    color: #E8D9B7;
 }
 
-/* Hover effect: Buy button */
 .grid .item .buy-button {
-    display: none; /* Hidden by default */
+    display: none;
     position: absolute;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #F7EFD2; /* Matches sidebar and layout */
+    background-color: #F7EFD2;
     color: #333;
     font-size: 14px;
     font-weight: bold;
-    border: 1px solid #E0D4B0; /* Subtle border for consistency */
+    border: 1px solid #E0D4B0;
     border-radius: 8px;
     padding: 8px 16px;
     text-align: center;
@@ -487,17 +468,15 @@ p {
     transition: all 0.3s ease;
 }
 
-/* Button hover effect */
 .grid .item .buy-button:hover {
-    background-color: #E8D9B7; /* Slightly darker shade on hover */
+    background-color: #E8D9B7;
     color: #000;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
-    transform: translateX(-50%) translateY(-2px); /* Slight "lift" effect */
+    transform: translateX(-50%) translateY(-2px);
 }
 
-/* Show Buy button on hover */
 .grid .item:hover .buy-button {
-    display: block; /* Show button when hovering over the product */
+    display: block;
 }
 
 .finalize-btn {
@@ -506,7 +485,7 @@ p {
     font-size: 16px;
     font-weight: bold;
     color: #fff;
-    background-color: #28a745; /* Green for success */
+    background-color: #28a745;
     border: none;
     border-radius: 5px;
     text-align: center;
@@ -516,22 +495,19 @@ p {
 }
 
 .finalize-btn:hover {
-    background-color: #218838; /* Darker green on hover */
-    transform: translateY(-2px); /* Adds a subtle lift effect */
+    background-color: #218838;
+    transform: translateY(-2px);
 }
 
-
-/* Grid layout for recommendations */
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 items per row */
-    gap: 20px; /* Space between items */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
     justify-content: center;
 }
 
-/* Styling for individual product items */
 .grid .item {
-    background-color: #FFF; /* White background */
+    background-color: #FFF;
     padding: 15px;
     border-radius: 8px;
     text-align: center;
@@ -544,15 +520,13 @@ p {
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Resize product images */
 .grid .item img {
-    width: 100%; /* Full width */
-    height: 150px; /* Fixed height for uniformity */
-    object-fit: cover; /* Crop image neatly if necessary */
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
     border-radius: 8px;
 }
 
-/* Centered item text */
 .grid .item h4 {
     font-size: 16px;
     margin-top: 10px;
@@ -563,18 +537,16 @@ p {
     color: #555;
 }
 
-/* Scrollable container for orders */
 .orders-container {
-    max-height: 300px; /* Set a fixed height for the scrollable area */
-    overflow-y: auto; /* Enable vertical scrolling */
-    border: 1px solid #E0D4B0; /* Optional: border for definition */
-    border-radius: 8px; /* Smooth edges */
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #E0D4B0;
+    border-radius: 8px;
     padding: 10px;
-    background-color: #FFF; /* White background */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    background-color: #FFF;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* Order row */
 .order-row {
     display: flex;
     justify-content: space-between;
@@ -584,7 +556,7 @@ p {
 }
 
 .order-row:last-child {
-    border-bottom: none; /* Remove border from the last row */
+    border-bottom: none;
 }
 
 .order-row p {
@@ -593,7 +565,6 @@ p {
     color: #555;
 }
 
-/* Order status styling */
 .order-status.completed {
     color: #155724;
     background-color: #D4EDDA;
@@ -615,19 +586,18 @@ p {
     border-radius: 4px;
 }
 
-/* Button styling for View All Orders */
 .view-all-orders {
     display: inline-block;
-    background-color: #F7EFD2; /* Matches sidebar and header */
+    background-color: #F7EFD2;
     color: #333;
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
     padding: 10px 20px;
     border-radius: 8px;
-    border: 1px solid #E0D4B0; /* Subtle border */
+    border: 1px solid #E0D4B0;
     transition: background-color 0.3s ease, transform 0.2s ease;
-    margin: 20px 0 40px; /* Top, left-right, and bottom margin spacing */
+    margin: 20px 0 40px;
 }
 
 .view-all-orders:hover {
@@ -635,7 +605,6 @@ p {
     transform: translateY(-2px);
 }
 
-/* Style for the Add to Cart Form */
 .cart-form {
     display: flex;
     flex-direction: column;
@@ -662,7 +631,6 @@ p {
     background-color: #e76f51;
 }
 
-/* Success Message */
 .success-message {
     color: green;
     font-weight: bold;
@@ -670,46 +638,41 @@ p {
     margin: 10px 0;
 }
 
-/* Scrollable Reviews Container */
 .reviews-container {
-    max-height: 400px; /* Set a max height */
-    overflow-y: auto;  /* Enable vertical scrolling */
-    border: 1px solid #E0D4B0; /* Light border for definition */
-    border-radius: 8px; /* Rounded corners */
-    padding: 10px; /* Padding for spacing */
-    background-color: #FFF; /* White background */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #E0D4B0;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #FFF;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* Heading for the review form */
 .form-heading {
     font-size: 1.5em;
     margin-bottom: 20px;
     color: #333;
     text-align: center;
     font-weight: bold;
-    margin-top: 40px; /* Add extra space above the form heading */
+    margin-top: 40px;
 }
 
-/* General form styles */
 .review-form {
-    background-color: #fff; /* Set background color to white for better contrast */
+    background-color: #fff;
     padding: 30px;
-    margin-top: 30px; /* Add more space from existing reviews */
+    margin-top: 30px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    max-width: 600px; /* Increase form width */
+    max-width: 600px;
     margin-left: auto;
     margin-right: auto;
     font-family: Arial, sans-serif;
 }
 
-/* Form group layout */
 .form-group {
-    margin-bottom: 20px; /* Add more space between form elements */
+    margin-bottom: 20px;
 }
 
-/* Label styling */
 .form-label {
     font-weight: bold;
     color: #333;
@@ -717,8 +680,8 @@ p {
     margin-bottom: 8px;
 }
 
-/* Input field styling */
-.form-input, .form-textarea {
+.form-input,
+.form-textarea {
     width: 100%;
     padding: 12px;
     border: 1px solid #ddd;
@@ -727,15 +690,13 @@ p {
     font-size: 1em;
 }
 
-/* Textarea specific styling */
 .form-textarea {
     resize: vertical;
-    min-height: 140px; /* Increase textarea height */
+    min-height: 140px;
 }
 
-/* Button styling */
 .form-submit {
-    background-color: #007BFF; /* Replace with the same color used for other buttons in your project */
+    background-color: #007BFF;
     color: white;
     padding: 14px 22px;
     font-size: 1.1em;
@@ -745,20 +706,19 @@ p {
     cursor: pointer;
     transition: background-color 0.3s ease;
     width: 100%;
-    margin-top: 10px; /* Add some margin at the top of the button */
+    margin-top: 10px;
 }
 
 .form-submit:hover {
-    background-color: #0056b3; /* Darker shade on hover */
+    background-color: #0056b3;
 }
 
-/* Input focus effect */
-.form-input:focus, .form-textarea:focus {
-    border-color: #4CAF50; /* Make border color match the button on focus */
+.form-input:focus,
+.form-textarea:focus {
+    border-color: #4CAF50;
     outline: none;
 }
 
-/* Optional: Adding some responsive design for smaller screens */
 @media (max-width: 768px) {
     .review-form {
         padding: 20px;
@@ -769,41 +729,37 @@ p {
     }
 }
 
-/* Center-align the submit review button within its container */
 .submit-review-btn {
     display: inline-block;
-    background-color: #333; /* Darker background for contrast */
-    color: white; /* White text */
-    padding: 12px 20px; /* Adjust padding */
+    background-color: #333;
+    color: white;
+    padding: 12px 20px;
     font-size: 16px;
     font-weight: bold;
     border-radius: 5px;
     text-align: center;
     cursor: pointer;
     transition: transform 0.3s ease, background-color 0.3s ease;
-    margin: 20px auto; /* Center the button horizontally */
-    display: block; /* Ensures the button takes up block-level space */
+    margin: 20px auto;
+    display: block;
 }
 
-/* Hover effect for the submit button */
 .submit-review-btn:hover {
-    background-color: #555; /* Slightly lighter background on hover */
-    transform: translateY(-2px); /* Adds a lift effect */
+    background-color: #555;
+    transform: translateY(-2px);
 }
 
-/* Ensures the review form is properly spaced */
 .product-review-form {
     max-width: 600px;
-    margin: 20px auto; /* Center the form */
+    margin: 20px auto;
     padding: 20px;
-    background-color: #F7EFD2; /* Matches the theme */
+    background-color: #F7EFD2;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* Style for the Submit Review button */
 .form-submit {
-    background-color: #4CAF50;  /* Green */
+    background-color: #4CAF50;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -817,10 +773,10 @@ p {
 }
 
 .form-submit:hover {
-    background-color: #45a049;  /* Darker green on hover */
+    background-color: #45a049;
 }
 
 .form-submit:focus {
     outline: none;
-    box-shadow: 0 0 5px 2px rgba(0, 128, 0, 0.7); /* Focus effect */
+    box-shadow: 0 0 5px 2px rgba(0, 128, 0, 0.7);
 }

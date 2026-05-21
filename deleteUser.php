@@ -1,8 +1,6 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
 // Check if admin is logged in
@@ -11,7 +9,7 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
-// Check if a user ID is provided
+// Check if user ID is provided
 if (!isset($_GET['id']) || empty($_GET['id'])) {
     header("Location: manageUser.php?error=Invalid user ID");
     exit;
@@ -19,13 +17,13 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 
 $user_id = $_GET['id'];
 
-// Prevent admin from deleting their own account (optional)
+// Prevent admin from deleting their own account
 if ($user_id == $_SESSION['user_id']) {
     header("Location: manageUser.php?error=You cannot delete your own account");
     exit;
 }
 
-// Delete user from the database
+// Delete user
 $sql = "DELETE FROM users WHERE user_id = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $user_id);

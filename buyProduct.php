@@ -1,17 +1,15 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
-// Check if the user is logged in
+// Check if user is logged in
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit;
 }
 
-// Get the logged-in user's details
+// Fetch user details
 $username = $_SESSION['username'];
 $sql_user = "SELECT user_id FROM users WHERE username = ?";
 $stmt_user = $conn->prepare($sql_user);
@@ -36,7 +34,6 @@ if (!isset($_POST['product_id']) || empty($_POST['product_id']) || !isset($_POST
 $product_id = intval($_POST['product_id']);
 $quantity = intval($_POST['quantity']);
 
-// Ensure quantity is valid
 if ($quantity <= 0) {
     echo "Invalid quantity.";
     exit;
@@ -61,22 +58,19 @@ if ($result_product->num_rows > 0) {
 // Calculate total price
 $total_price = $product_price * $quantity;
 
-// Create a new order
+// Create new order
 $sql_order = "INSERT INTO orders (user_id, total_price, status) VALUES (?, ?, 'pending')";
 $stmt_order = $conn->prepare($sql_order);
 $stmt_order->bind_param("id", $user_id, $total_price);
 $stmt_order->execute();
 
-// Get the inserted order ID
 $order_id = $stmt_order->insert_id;
 
-// Insert into order_items
 $sql_order_item = "INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)";
 $stmt_order_item = $conn->prepare($sql_order_item);
 $stmt_order_item->bind_param("iiid", $order_id, $product_id, $quantity, $product_price);
 $stmt_order_item->execute();
 
-// Redirect to the order history page with a success message
 header("Location: orderHistory.php?success=1");
 exit;
 ?>

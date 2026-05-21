@@ -1,17 +1,15 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start the session
 session_start();
 
-// Check if the user is logged in
+// Check if user is logged in
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit;
 }
 
-// Fetch all products from the database
+// Fetch all products
 $products = [];
 $sql_products = "SELECT * FROM products";
 $result_products = $conn->query($sql_products);
@@ -32,7 +30,6 @@ if ($result_products->num_rows > 0) {
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script>
-        // Script to hide success message after a few seconds
         document.addEventListener('DOMContentLoaded', function() {
             const successMessage = document.querySelector('.success-message');
             if (successMessage) {

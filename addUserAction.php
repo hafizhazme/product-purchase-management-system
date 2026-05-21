@@ -1,15 +1,12 @@
 <?php
-// Include the database connection
 include('config.php');
 
-// Start the session
 session_start();
 
-// Check if the form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
-    $password = password_hash(trim($_POST['password']), PASSWORD_DEFAULT); // Securely hash password
+    $password = password_hash(trim($_POST['password']), PASSWORD_DEFAULT);
     $role = $_POST['role'];
 
     // Check for existing username or email
@@ -40,7 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     exit;
 } else {
-    // Redirect if accessed without POST
     header("Location: addUser.php");
     exit;
 }

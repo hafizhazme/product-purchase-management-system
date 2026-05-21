@@ -1,12 +1,10 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Fetch all products
+// Fetch product
 $sql_products = "SELECT * FROM products";
 $result_products = $conn->query($sql_products);
 
-// Check if there are products
 if ($result_products->num_rows > 0):
 ?>
 

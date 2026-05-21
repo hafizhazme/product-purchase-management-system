@@ -3,13 +3,11 @@ session_start();
 include("config.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Retrieve form data
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
     $password = trim($_POST['password']);
     $role = trim($_POST['role']);
 
-    // Validate input
     if (empty($username) || empty($email) || empty($password) || empty($role)) {
         echo "<script>alert('All fields are required.');</script>";
         echo "<script>window.location.href = 'register.php';</script>";
@@ -28,10 +26,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    // Hash the password
     $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-    // Insert the user into the database
+    // Insert user
     $stmt = $conn->prepare("INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, ?)");
     $stmt->bind_param("ssss", $username, $email, $hashed_password, $role);
 

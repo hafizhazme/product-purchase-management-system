@@ -1,8 +1,6 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
 // Check if admin is logged in
@@ -11,11 +9,10 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'];
     $email = $_POST['email'];
-    $password = password_hash($_POST['password'], PASSWORD_BCRYPT); // Hash the password
+    $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
     $role = $_POST['role'];
 
     $sql = "INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, ?)";

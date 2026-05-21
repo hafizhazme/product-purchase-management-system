@@ -1,16 +1,13 @@
 <?php
-// Include the database connection
 include('config.php');
 
-// Start the session
 session_start();
 
-// Handle form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    // Query to check if the user exists
+    // Check if user exists
     $sql = "SELECT * FROM users WHERE username = ? LIMIT 1";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("s", $username);
@@ -18,9 +15,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $result = $stmt->get_result();
     $user = $result->fetch_assoc();
 
-    // Check if the user exists and password is correct
+    // Check if password is correct
     if ($user && password_verify($password, $user['password'])) {
-        // Set session variables
         $_SESSION['user_id'] = $user['user_id'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];

@@ -1,11 +1,9 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
-// Check if the user is logged in
+// Check if user is logged in
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit;

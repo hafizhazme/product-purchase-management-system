@@ -1,17 +1,14 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
-// Check if user is logged in
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit;
 }
 
-// Fetch current user information
+// Fetch user information
 $user_id = $_SESSION['user_id'];
 $sql = "SELECT username, email FROM users WHERE user_id = ?";
 $stmt = $conn->prepare($sql);
@@ -20,7 +17,6 @@ $stmt->execute();
 $result = $stmt->get_result();
 $user = $result->fetch_assoc();
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['update_profile'])) {
         $username = $_POST['username'];
@@ -44,7 +40,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $current_password = $_POST['current_password'];
         $new_password = password_hash($_POST['new_password'], PASSWORD_BCRYPT);
 
-        // Verify current password
         $sql_password = "SELECT password FROM users WHERE user_id = ?";
         $stmt_password = $conn->prepare($sql_password);
         $stmt_password->bind_param("i", $user_id);
@@ -53,7 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user_password = $result_password->fetch_assoc()['password'];
 
         if (password_verify($current_password, $user_password)) {
-            // Update password
             $sql_update_password = "UPDATE users SET password = ? WHERE user_id = ?";
             $stmt_update_password = $conn->prepare($sql_update_password);
             $stmt_update_password->bind_param("si", $new_password, $user_id);

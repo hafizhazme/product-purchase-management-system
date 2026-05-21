@@ -1,24 +1,22 @@
 <?php
-// Include the database connection
 include('config.php');
 
-// Start the session
 session_start();
 
-// Check if the user is logged in and is an admin
+// Check if admin is logged in
 if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     header("Location: login.php");
     exit;
 }
 
-// Get product_id from the query parameter
+// Get product ID
 if (!isset($_GET['id']) || empty($_GET['id'])) {
     header("Location: manageProduct.php");
     exit;
 }
 $product_id = intval($_GET['id']);
 
-// Fetch product details from the database
+// Fetch product details
 $sql = "SELECT * FROM products WHERE product_id = ? LIMIT 1";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $product_id);
@@ -26,20 +24,19 @@ $stmt->execute();
 $result = $stmt->get_result();
 $product = $result->fetch_assoc();
 
-// Redirect if the product doesn't exist
+// If product doesn't exist, return to manageProduct.php
 if (!$product) {
     header("Location: manageProduct.php");
     exit;
 }
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $name = $_POST['name'];
     $price = $_POST['price'];
     $category = $_POST['category'];
-    $image = $product['image']; // Keep existing image by default
+    $image = $product['image'];
 
-    // Handle file upload if a new image is provided
+    // Uploading new image
     if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
         $upload_dir = 'img/';
         $file_name = basename($_FILES['image']['name']);
@@ -53,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 
-    // Update product details in the database
+    // Update product details
     $sql = "UPDATE products SET name = ?, price = ?, category = ?, image = ? WHERE product_id = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("sdssi", $name, $price, $category, $image, $product_id);

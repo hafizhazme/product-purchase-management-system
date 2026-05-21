@@ -1,17 +1,15 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
-// Check if the user is logged in
+// Check if user is logged in
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit;
 }
 
-// Get the current user ID
+// Get current user ID
 $username = $_SESSION['username'];
 $stmt = $conn->prepare("SELECT user_id FROM users WHERE username = ?");
 $stmt->bind_param("s", $username);
@@ -20,7 +18,7 @@ $result = $stmt->get_result();
 $user = $result->fetch_assoc();
 $user_id = $user['user_id'];
 
-// Fetch cart items for the current user
+// Fetch cart items for current user
 $sql = "SELECT c.cart_id, p.image, p.name, c.quantity, p.price
         FROM cart c
         JOIN products p ON c.product_id = p.product_id

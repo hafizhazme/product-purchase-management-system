@@ -1,8 +1,6 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
 // Check if admin is logged in
@@ -19,7 +17,7 @@ if (!isset($_GET['id'])) {
 
 $user_id = $_GET['id'];
 
-// Fetch the user details
+// Fetch user details
 $sql = "SELECT username, email, role FROM users WHERE user_id = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $user_id);
@@ -33,7 +31,6 @@ if ($result->num_rows === 0) {
 
 $user = $result->fetch_assoc();
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'];
     $email = $_POST['email'];

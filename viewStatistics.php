@@ -1,11 +1,8 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
-// Check if admin is logged in
 if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     header("Location: login.php");
     exit;
@@ -34,7 +31,7 @@ $sql_monthly_revenue = "
         DATE_FORMAT(order_date, '%M') AS month, 
         SUM(total_price) AS revenue 
     FROM orders
-    GROUP BY DATE_FORMAT(order_date, '%Y-%m')
+    GROUP BY DATE_FORMAT(order_date, '%Y-%m'), DATE_FORMAT(order_date, '%M')
     ORDER BY DATE_FORMAT(order_date, '%Y-%m') ASC";
 $result_monthly_revenue = $conn->query($sql_monthly_revenue);
 

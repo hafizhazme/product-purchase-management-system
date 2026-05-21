@@ -1,8 +1,6 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Start session
 session_start();
 
 // Check if admin is logged in
@@ -11,7 +9,7 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
-// Fetch users from the database
+// Fetch users
 $sql = "SELECT user_id, username, email, role FROM users";
 $result = $conn->query($sql);
 

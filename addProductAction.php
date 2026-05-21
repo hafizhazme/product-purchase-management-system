@@ -1,5 +1,4 @@
 <?php
-// Include the database connection
 include('config.php');
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -8,12 +7,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $category = $_POST['category'];
     $image_path = "";
 
-    // Handle the uploaded file
+    // File uupload
     if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
         $target_dir = "img/";
         $target_file = $target_dir . basename($_FILES["image"]["name"]);
         
-        // Check if the file is a valid image
+        // Check if file is an image file
         $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
         $valid_extensions = ["jpg", "jpeg", "png", "gif"];
         if (in_array($imageFileType, $valid_extensions)) {
@@ -29,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    // Insert product data into the database
+    // Insert product to database
     $sql = "INSERT INTO products (name, price, category, image, created_at) VALUES (?, ?, ?, ?, NOW())";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("sdss", $name, $price, $category, $image_path);

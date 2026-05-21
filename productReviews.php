@@ -1,8 +1,6 @@
 <?php
-// Include database connection
 include('config.php');
 
-// Get product_id from the URL
 $product_id = isset($_GET['product_id']) ? $_GET['product_id'] : 0;
 
 // Fetch product details
@@ -15,7 +13,7 @@ $result_product = $stmt_product->get_result();
 if ($result_product->num_rows > 0):
     $product = $result_product->fetch_assoc();
     
-    // Fetch reviews for this product
+    // Fetch reviews
     $sql_reviews = "SELECT r.*, u.username FROM reviews r JOIN users u ON r.user_id = u.user_id WHERE r.product_id = ?";
     $stmt_reviews = $conn->prepare($sql_reviews);
     $stmt_reviews->bind_param("i", $product_id);

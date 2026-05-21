@@ -1,9 +1,8 @@
 <?php
-// Include database connection
 include('config.php');
+
 session_start();
 
-// Ensure user is logged in
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
@@ -11,7 +10,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id = $_SESSION['user_id'];
 
-// Fetch order history for the current user
+// Fetch order history
 $query = "
     SELECT o.order_id, o.order_date, o.total_price, 
            GROUP_CONCAT(p.name SEPARATOR ', ') AS product_names
