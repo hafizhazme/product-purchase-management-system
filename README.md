@@ -1,13 +1,13 @@
 # PPMS - Product Purchase & Management System
 
-A web-based Product Purchase & Management System (PPMS) built using vanilla PHP, MySQL, and CSS. The application is structured around a food ordering workflow ("Ayam Goreng" menu) and features separate, fully-featured user and administrator dashboards.
+A web-based Product Purchase & Management System (PPMS) built using PHP, MySQL, and CSS. The application is structured around a food ordering workflow and a seperated fully-featured user and administrator dashboards.
 
 ---
 
 ## Features
 
 ### User Portal
-- **Interactive Menu:** Browse food items (e.g., Ayam Goreng, Nasi Goreng, Mi Goreng) with pricing and descriptions.
+- **Interactive Menu:** Browse food items with pricing and descriptions.
 - **Shopping Cart:** Add items to cart, adjust quantities, and remove items dynamically.
 - **Secure Checkout:** Finalize and place orders.
 - **Order History:** Keep track of past orders and invoices.
@@ -25,7 +25,7 @@ A web-based Product Purchase & Management System (PPMS) built using vanilla PHP,
 
 ## Technology Stack
 - **Backend:** PHP
-- **Frontend:** HTML5, CSS3, JavaScript (using FontAwesome for icons)
+- **Frontend:** HTML5, CSS3, JavaScript (FontAwesome for icons)
 - **Database:** MySQL
 
 ---
